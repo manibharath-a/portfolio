@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mani Bharath Alagesan — Digital Communications &amp; Growth Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --fire:#FF6B1A;--fire-bright:#FF9A4A;--fire-deep:#CC4400;--fire-dim:#8B3000;
+  --ink:#0A0806;--ink-2:#110E0A;--surface:#1C1612;--surface-2:#242018;--surface-3:#2E2820;
+  --stone:#3A3228;--stone-2:#4A4238;
+  --text:#F0E8D8;--text-dim:#C8B898;--text-muted:#8A7A62;--text-faint:#5A4E3A;
+  --gold:#D4A820;
+  --glow-fire:0 0 20px rgba(255,107,26,0.6),0 0 40px rgba(255,107,26,0.3);
+  --serif:'Montserrat',sans-serif;--sans:'Open Sans',sans-serif;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:15px;font-weight:400;line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--ink);}::-webkit-scrollbar-thumb{background:var(--fire-dim);border-radius:2px;}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:linear-gradient(to bottom,rgba(10,8,6,0.97) 0%,transparent 100%);transition:padding .3s,background .3s;}
+nav.scrolled{background:rgba(10,8,6,0.98);padding:14px 60px;border-bottom:1px solid rgba(255,107,26,0.2);}
+.nav-logo{font-family:var(--serif);font-size:17px;font-weight:800;letter-spacing:.14em;color:var(--fire);text-decoration:none;text-transform:uppercase;text-shadow:var(--glow-fire);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--fire);transition:width .3s var(--ease);box-shadow:var(--glow-fire);}
+.nav-links a:hover{color:var(--fire-bright);}
+.nav-links a:hover::after{width:100%;}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 60px 80px;position:relative;overflow:hidden;z-index:1;}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 40%,rgba(10,8,6,0.75) 100%);pointer-events:none;}
+.hero-ember{position:absolute;bottom:-80px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(255,107,26,0.14) 0%,transparent 70%);pointer-events:none;animation:emberP 4s ease-in-out infinite;}
+@keyframes emberP{0%,100%{opacity:.6;}50%{opacity:1;}}
+.hero-rb{position:absolute;top:20px;left:20px;right:20px;bottom:20px;border:1px solid rgba(255,107,26,0.1);pointer-events:none;}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--fire);margin-bottom:20px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .8s var(--ease) .3s forwards;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:inline-block;height:1px;width:40px;}
+.hero-eyebrow::before{background:linear-gradient(90deg,transparent,var(--fire));}
+.hero-eyebrow::after{background:linear-gradient(270deg,transparent,var(--fire));}
+.hero-name{font-family:var(--serif);font-size:clamp(40px,6.5vw,90px);font-weight:800;line-height:.93;letter-spacing:-.02em;color:var(--text);margin-bottom:10px;text-transform:uppercase;opacity:0;animation:fadeUp .8s var(--ease) .5s forwards;}
+.hero-name em{font-style:italic;font-weight:400;color:var(--fire-bright);text-shadow:var(--glow-fire);display:block;font-size:.68em;text-transform:none;letter-spacing:.03em;}
+.hero-title{font-family:var(--sans);font-size:clamp(13px,1.6vw,17px);color:var(--text-dim);margin-bottom:32px;letter-spacing:.05em;min-height:1.5em;opacity:0;animation:fadeUp .8s var(--ease) .7s forwards;}
+.hero-title .cursor{display:inline-block;width:2px;height:1em;background:var(--fire);margin-left:2px;animation:blink .8s step-end infinite;vertical-align:text-bottom;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-desc{font-size:14px;color:var(--text-muted);max-width:540px;line-height:1.85;margin-bottom:34px;opacity:0;animation:fadeUp .8s var(--ease) .9s forwards;}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:38px;opacity:0;animation:fadeUp .8s var(--ease) 1s forwards;}
+.hero-tag{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);border:1px solid rgba(255,107,26,0.2);padding:4px 10px;transition:all .2s;cursor:default;}
+.hero-tag:hover{color:var(--fire-bright);border-color:var(--fire);box-shadow:var(--glow-fire);}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px;opacity:0;animation:fadeUp .8s var(--ease) 1.1s forwards;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:var(--fire);color:var(--ink);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:all .25s var(--ease);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.btn-primary:hover{background:var(--fire-bright);transform:translateY(-2px);box-shadow:var(--glow-fire);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:transparent;border:1px solid var(--fire-dim);color:var(--fire);font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:all .25s var(--ease);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.btn-ghost:hover{border-color:var(--fire);background:rgba(255,107,26,0.08);box-shadow:var(--glow-fire);transform:translateY(-2px);}
+.hero-strip{display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--text-faint);opacity:0;animation:fadeUp .8s var(--ease) 1.2s forwards;}
+.hero-strip a{color:var(--text-muted);text-decoration:none;transition:color .2s;}
+.hero-strip a:hover{color:var(--fire-bright);}
+.hero-scroll{position:absolute;bottom:36px;left:60px;display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-faint);opacity:0;animation:fadeUp .8s var(--ease) 1.4s forwards;}
+.scroll-line{width:36px;height:1px;background:linear-gradient(90deg,var(--fire-dim),transparent);animation:sAnim 2s ease-in-out infinite;}
+@keyframes sAnim{0%,100%{width:20px;opacity:.4;}50%{width:44px;opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+.hud-label{display:flex;align-items:center;gap:12px;padding:8px 60px;background:rgba(255,107,26,0.06);border-top:1px solid rgba(255,107,26,0.12);border-bottom:1px solid rgba(255,107,26,0.08);}
+.hud-label span{font-size:9px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--fire-dim);}
+.hud-label::before{content:'▶';font-size:7px;color:var(--fire);animation:hudP 1.5s ease-in-out infinite;}
+@keyframes hudP{0%,100%{opacity:.5;}50%{opacity:1;}}
+#stats{position:relative;z-index:1;background:var(--ink-2);padding:0 60px;}
+.hud-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:0;}
+.stat-item{padding:22px 16px;border-right:1px solid rgba(255,107,26,0.08);position:relative;overflow:hidden;transition:background .2s;cursor:default;}
+.stat-item:last-child{border-right:none;}
+.stat-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--fire),transparent);opacity:0;transition:opacity .3s;}
+.stat-item:hover{background:rgba(255,107,26,0.04);}
+.stat-item:hover::before{opacity:1;}
+.stat-bracket{font-size:8px;color:var(--fire-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;font-weight:600;}
+.stat-num{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--fire-bright);line-height:1;margin-bottom:5px;text-shadow:0 0 10px rgba(255,107,26,0.5);}
+.stat-label{font-size:8.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);line-height:1.5;}
+section{padding:84px 60px;position:relative;z-index:1;}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:52px;}
+.sn{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--fire-dim);letter-spacing:.2em;flex-shrink:0;}
+.st{font-family:var(--serif);font-size:clamp(20px,2.8vw,33px);font-weight:800;color:var(--text);letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 0 20px rgba(255,107,26,0.18);}
+.sl{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,107,26,0.3),transparent);}
+.rdiv{display:flex;align-items:center;gap:16px;padding:0 60px;opacity:.28;}
+.rdiv::before,.rdiv::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--fire-dim),transparent);}
+.rdiv span{font-size:10px;color:var(--fire);letter-spacing:.3em;}
+#about{background:var(--ink-2);}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.at p{color:var(--text-dim);margin-bottom:16px;line-height:1.85;font-size:14px;}
+.at p strong{color:var(--text);font-weight:600;}
+.at p em{font-style:italic;color:var(--fire-bright);}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+.sch{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--stone-2);padding:5px 12px;transition:all .18s;cursor:default;}
+.sch:hover{border-color:var(--fire-dim);color:var(--fire-bright);box-shadow:0 0 8px rgba(255,107,26,0.2);}
+.ah{display:flex;flex-direction:column;gap:12px;}
+.hc{padding:18px 22px;background:var(--surface);border-left:2px solid var(--fire);transition:all .2s;position:relative;overflow:hidden;}
+.hc:hover{background:var(--surface-2);box-shadow:inset 0 0 20px rgba(255,107,26,0.04),0 0 0 1px rgba(255,107,26,0.2);}
+.hc h3{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--text);margin-bottom:5px;letter-spacing:.05em;text-transform:uppercase;}
+.hc p{font-size:12px;color:var(--text-muted);line-height:1.6;}
+#work{background:var(--ink);}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.cc{background:var(--surface);padding:34px 30px;position:relative;overflow:hidden;cursor:pointer;display:block;text-decoration:none;border:1px solid transparent;transition:all .25s var(--ease);}
+.cc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,26,0.06) 0%,transparent 60%);opacity:0;transition:opacity .3s;}
+.cc:hover{background:var(--surface-2);border-color:rgba(255,107,26,0.3);box-shadow:var(--glow-fire),inset 0 0 30px rgba(255,107,26,0.03);}
+.cc:hover::before{opacity:1;}
+.cc.ft{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:44px 40px;}
+.cc.ft .ct{font-size:clamp(15px,2vw,22px);}
+.csr{display:flex;gap:6px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+.ctag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fire-bright);border:1px solid rgba(255,107,26,0.4);padding:2px 7px;background:rgba(255,107,26,0.06);}
+.crb{display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);border:1px solid var(--stone);padding:2px 7px;}
+.ct{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:7px;text-transform:uppercase;letter-spacing:.02em;}
+.crl{font-size:11px;color:var(--fire-dim);letter-spacing:.04em;margin-bottom:9px;font-style:italic;}
+.cd{font-size:11.5px;color:var(--text-muted);line-height:1.7;margin-bottom:18px;}
+.cdl{list-style:none;margin-bottom:18px;display:flex;flex-direction:column;gap:5px;}
+.cdl li{font-size:11px;color:var(--text-dim);padding-left:13px;position:relative;line-height:1.55;}
+.cdl li::before{content:'▸';position:absolute;left:0;color:var(--fire-dim);font-size:9px;top:3px;}
+.cms{display:flex;gap:18px;flex-wrap:wrap;}
+.cmv{font-family:var(--serif);font-size:20px;font-weight:800;color:var(--fire-bright);line-height:1;margin-bottom:2px;text-shadow:0 0 10px rgba(255,107,26,0.4);}
+.cml{font-size:9px;color:var(--text-faint);letter-spacing:.12em;text-transform:uppercase;}
+.ca{position:absolute;bottom:28px;right:28px;font-size:15px;color:var(--fire-dim);transition:all .25s var(--ease);}
+.cc:hover .ca{color:var(--fire-bright);transform:translate(3px,-3px);text-shadow:var(--glow-fire);}
+.cv{display:flex;flex-direction:column;gap:10px;}
+.cvc{background:var(--surface-3);height:140px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,107,26,0.1);}
+.cvk{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.km{background:var(--surface-2);padding:11px 13px;border:1px solid rgba(255,107,26,0.08);}
+.kmv{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--fire-bright);line-height:1.4;text-transform:uppercase;letter-spacing:.02em;}
+.kml{font-size:8px;color:var(--text-faint);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+#workfolio{background:var(--ink-2);}
+.wt{display:flex;gap:2px;margin-bottom:26px;flex-wrap:wrap;}
+.wtb{padding:9px 18px;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);background:var(--surface);border:1px solid transparent;cursor:pointer;transition:all .2s;font-family:var(--sans);clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+.wtb:hover{color:var(--text-dim);background:var(--surface-2);}
+.wtb.active{color:var(--fire-bright);background:rgba(255,107,26,0.1);border-color:rgba(255,107,26,0.35);text-shadow:0 0 8px rgba(255,107,26,0.4);}
+.wp{display:none;}.wp.active{display:block;}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.wc{background:var(--surface);padding:20px 20px 16px;transition:all .2s;border:1px solid transparent;}
+.wc:hover{background:var(--surface-2);border-color:rgba(255,107,26,0.2);box-shadow:0 0 14px rgba(255,107,26,0.08);}
+.wcl{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--fire-dim);margin-bottom:7px;}
+.wct{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--text);margin-bottom:11px;line-height:1.3;text-transform:uppercase;letter-spacing:.02em;}
+.ws{display:flex;flex-direction:column;gap:5px;}
+.wsr{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:5px;}
+.wsr:last-child{border-bottom:none;padding-bottom:0;}
+.wsl{color:var(--text-faint);}.wsv{color:var(--text-dim);font-weight:400;}.wsv.g{color:var(--fire-bright);font-weight:600;}
+#experience{background:var(--ink);}
+.tl{display:flex;flex-direction:column;position:relative;}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--fire-dim),rgba(255,107,26,0.1));}
+.ti{padding-left:30px;padding-bottom:42px;position:relative;}
+.ti:last-child{padding-bottom:0;}
+.td{position:absolute;left:-5px;top:6px;width:10px;height:10px;background:var(--fire-dim);border:2px solid var(--ink);transition:all .2s;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);}
+.ti:hover .td{background:var(--fire-bright);box-shadow:var(--glow-fire);}
+.tp{font-size:9.5px;letter-spacing:.16em;color:var(--fire-dim);text-transform:uppercase;margin-bottom:4px;font-weight:600;}
+.tr{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px;line-height:1.25;text-transform:uppercase;letter-spacing:.02em;}
+.tc{font-size:12px;color:var(--text-muted);margin-bottom:11px;}
+.tb{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.tb li{font-size:13px;color:var(--text-dim);padding-left:15px;position:relative;line-height:1.6;}
+.tb li::before{content:'▸';position:absolute;left:0;color:var(--fire-dim);font-size:10px;top:3px;}
+#skills{background:var(--ink-2);}
+.skl{display:grid;grid-template-columns:195px 1fr;gap:44px;}
+.skn{display:flex;flex-direction:column;gap:2px;position:sticky;top:82px;align-self:start;}
+.skt{padding:10px 15px;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--text-muted);cursor:pointer;border-left:2px solid transparent;transition:all .2s var(--ease);background:none;border-top:none;border-right:none;border-bottom:none;text-align:left;font-family:var(--sans);text-transform:uppercase;}
+.skt:hover{color:var(--text-dim);}
+.skt.active{color:var(--fire-bright);border-left-color:var(--fire);background:rgba(255,107,26,0.06);text-shadow:0 0 8px rgba(255,107,26,0.3);}
+.skp{display:none;}.skp.active{display:block;}
+.skp h3{font-family:var(--serif);font-size:17px;font-weight:800;color:var(--text);margin-bottom:9px;text-transform:uppercase;letter-spacing:.04em;}
+.skp>p{color:var(--text-muted);font-size:13px;line-height:1.8;margin-bottom:22px;}
+.si{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px;}
+.spi{padding:5px 11px;font-size:10px;letter-spacing:.06em;color:var(--text-dim);border:1px solid var(--stone-2);transition:all .18s var(--ease);cursor:default;}
+.spi:hover{border-color:var(--fire-dim);color:var(--fire-bright);background:rgba(255,107,26,0.06);box-shadow:0 0 8px rgba(255,107,26,0.12);}
+.xbs{display:flex;flex-direction:column;gap:14px;}
+.xbr{}
+.xbm{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.xbn{font-size:10.5px;font-weight:600;color:var(--text-dim);letter-spacing:.06em;text-transform:uppercase;}
+.xbp{font-size:10px;font-weight:700;color:var(--fire-bright);font-family:var(--serif);letter-spacing:.05em;}
+.xbt{height:6px;background:var(--stone);position:relative;clip-path:polygon(3px 0%,100% 0%,calc(100% - 3px) 100%,0% 100%);}
+.xbf{height:100%;width:0%;background:linear-gradient(90deg,var(--fire-deep),var(--fire),var(--fire-bright));transition:width 1.4s var(--ease);position:relative;}
+.xbf::after{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--fire-bright);box-shadow:0 0 6px var(--fire-bright);opacity:.9;}
+#certs{background:var(--ink);}
+.certg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.certc{background:var(--surface);padding:20px;border-top:2px solid transparent;transition:all .2s;border:1px solid transparent;}
+.certc:hover{background:var(--surface-2);border-color:rgba(255,107,26,0.22);border-top-color:var(--fire);box-shadow:var(--glow-fire),inset 0 0 20px rgba(255,107,26,0.02);}
+.ci{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--fire-dim);margin-bottom:6px;font-weight:600;}
+.cn{font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:5px;text-transform:uppercase;letter-spacing:.02em;}
+.cy{font-size:10px;color:var(--text-faint);letter-spacing:.06em;}
+#contact{background:var(--ink-2);text-align:center;padding:108px 60px;position:relative;overflow:hidden;}
+#contact::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(255,107,26,0.07) 0%,transparent 70%);pointer-events:none;animation:emberP 5s ease-in-out infinite;}
+.clabel{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--fire-dim);margin-bottom:16px;font-weight:700;}
+.ch{font-family:var(--serif);font-size:clamp(30px,5vw,62px);font-weight:800;color:var(--text);line-height:.95;letter-spacing:-.02em;margin-bottom:28px;text-transform:uppercase;}
+.ch em{font-style:italic;font-weight:400;color:var(--fire-bright);display:block;font-size:clamp(36px,6.5vw,78px);line-height:1.05;text-shadow:var(--glow-fire);}
+.ctag2{font-size:13.5px;color:var(--text-muted);max-width:440px;margin:0 auto 42px;line-height:1.7;}
+.cls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.cds{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;}
+.cdi{font-size:11.5px;color:var(--text-faint);display:flex;align-items:center;gap:6px;}
+.cdi a{color:var(--text-muted);text-decoration:none;transition:color .2s;}
+.cdi a:hover{color:var(--fire-bright);}
+footer{background:var(--ink);border-top:1px solid rgba(255,107,26,0.12);padding:20px 60px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;}
+.fn{font-family:var(--serif);font-size:12.5px;font-weight:800;color:var(--fire-dim);letter-spacing:.12em;text-transform:uppercase;}
+footer p{font-size:10px;color:var(--text-faint);letter-spacing:.07em;}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+.reveal.visible{opacity:1;transform:none;}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.3s;}.rd4{transition-delay:.4s;}
+@media(max-width:960px){
+  nav{padding:16px 24px;}nav.scrolled{padding:11px 24px;}.nav-links{gap:14px;}
+  section{padding:60px 24px;}#hero{padding:104px 24px 60px;}
+  #stats{padding:0 24px;}.hud-label{padding:8px 24px;}
+  .hud-bar{grid-template-columns:repeat(3,1fr);}
+  .stat-item:nth-child(3){border-right:none;}
+  .ag,.cg,.wg,.certg,.skl{grid-template-columns:1fr;gap:24px;}
+  .cc.ft{grid-template-columns:1fr;gap:26px;}
+  .skn{flex-direction:row;flex-wrap:wrap;position:relative;top:0;}
+  footer{flex-direction:column;gap:8px;text-align:center;}
+  #contact{padding:70px 24px;}.hero-scroll{left:24px;}
+  .rdiv{padding:0 24px;}
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">&#9876; M.B.A</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Campaigns</a></li>
+    <li><a href="#workfolio">Archive</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="hero-vignette"></div>
+  <div class="hero-ember"></div>
+  <div class="hero-rb"></div>
+  <p class="hero-eyebrow">Digital Communications &amp; Growth Marketing &middot; Bahrain, GCC</p>
+  <h1 class="hero-name">Mani<em>bharath Alagesan</em></h1>
+  <p class="hero-title"><span id="typewriter"></span><span class="cursor"></span></p>
+  <p class="hero-desc">Integrated digital marketing and brand communications specialist. Multi-channel campaign management, audience-segmented brand launches, and performance analytics &mdash; with a consistent track record of exceeding ROAS and revenue targets.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Aviation / Travel</span>
+    <span class="hero-tag">FMCG / Consumer</span>
+    <span class="hero-tag">Lifestyle &amp; Retail</span>
+    <span class="hero-tag">Fintech</span>
+    <span class="hero-tag">Open to Relocation</span>
+    <span class="hero-tag">GCC &middot; Europe</span>
+  </div>
+  <div class="hero-ctas">
+    <a href="#work" class="btn-primary">&#9876; View Campaigns</a>
+    <a href="#contact" class="btn-ghost">&#9670; Get in Touch</a>
+  </div>
+  <div class="hero-strip">
+    <span>&#128205; Manama, Bahrain</span>
+    <a href="tel:+97333729796">+973 3372 9796</a>
+    <a href="mailto:manibharath_a@yahoo.com">manibharath_a@yahoo.com</a>
+    <a href="https://linkedin.com/in/manibharath-alagesan" target="_blank">LinkedIn &#8599;</a>
+    <a href="https://sites.google.com/view/manibharath-alagesan" target="_blank">Work-Folio &#8599;</a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+<div class="hud-label"><span>&#9670; &nbsp;Performance HUD &nbsp;&middot;&nbsp; Live Stats &nbsp;&middot;&nbsp; Verified Results</span></div>
+<div id="stats">
+  <div class="hud-bar">
+    <div class="stat-item reveal"><div class="stat-bracket">Peak ROAS</div><div class="stat-num">23&times;</div><div class="stat-label">Hydur Lifestyle 2025</div></div>
+    <div class="stat-item reveal rd1"><div class="stat-bracket">Revenue Growth</div><div class="stat-num">+92%</div><div class="stat-label">YoY 2024&#8594;2025</div></div>
+    <div class="stat-item reveal rd2"><div class="stat-bracket">Campaign ROI</div><div class="stat-num">10&times;</div><div class="stat-label">Saudia Airlines</div></div>
+    <div class="stat-item reveal rd3"><div class="stat-bracket">App Installs</div><div class="stat-num">5M+</div><div class="stat-label">Driven across markets</div></div>
+    <div class="stat-item reveal rd4"><div class="stat-bracket">Brands Launched</div><div class="stat-num">4</div><div class="stat-label">GCC end-to-end</div></div>
+    <div class="stat-item reveal rd4"><div class="stat-bracket">Viral Campaigns</div><div class="stat-num">2</div><div class="stat-label">Bahrain &amp; Saudi Arabia</div></div>
+  </div>
+</div>
+<div class="rdiv"><span>&#10022; &#10022; &#10022;</span></div>
+<section id="about">
+  <div class="sh"><span class="sn">01</span><h2 class="st">The Marketer</h2><div class="sl"></div></div>
+  <div class="ag">
+    <div class="at">
+      <p>A results-driven <strong>Digital Communications &amp; Growth Marketing Specialist</strong> based in <strong>Manama, Bahrain</strong>, with 5+ years of integrated campaign experience across the GCC region and international markets.</p>
+      <p>I build campaigns where <em>paid, owned, earned, and shared channels</em> work as one cohesive system &mdash; from Google Ads 360 architecture and real-time attribution models to viral social PR, influencer strategy, and CRM automation.</p>
+      <p>My track record spans <strong>Saudia Airlines Holidays</strong> (10&times; ROI, 6&times; ROAS), <strong>Hydur Lifestyle</strong> (23&times; ROAS, +92% YoY revenue), <strong>No10 FMCG</strong> (viral GCC launch), and a 5M+ mobile app install portfolio across US and Indian markets.</p>
+      <p>Google AI Essentials certified (May 2025). 20+ professional certifications. Open to relocation across <em>GCC and Europe</em>. Fluent in English and Tamil.</p>
+      <div class="sc">
+        <span class="sch">Aviation &amp; Travel</span>
+        <span class="sch">FMCG &amp; Consumer</span>
+        <span class="sch">Lifestyle &amp; Retail</span>
+        <span class="sch">Fintech &amp; Corporate</span>
+        <span class="sch">Mobile Apps</span>
+        <span class="sch">D2C E-commerce</span>
+      </div>
+    </div>
+    <div class="ah">
+      <div class="hc reveal"><h3>&#9670; Audience-First Strategy</h3><p>Deep demographic, psychographic, and behavioural segmentation ensuring the right message reaches the right person across GCC's multicultural markets.</p></div>
+      <div class="hc reveal rd1"><h3>&#9670; Integrated Channel Execution</h3><p>Google Ads 360, Meta, YouTube, Instagram, ActiveCampaign, ManyChat &mdash; designed as one unified growth system, not siloed channels.</p></div>
+      <div class="hc reveal rd2"><h3>&#9670; Full Performance Accountability</h3><p>Real-time attribution models, Looker Studio dashboards, ROAS tracking, and senior stakeholder reporting on every initiative.</p></div>
+      <div class="hc reveal rd3"><h3>&#9670; Award-Winning Mobile Growth</h3><p>5M+ installs. 200% engagement uplift in 6 months. 4 awards at App Tweak's Mobile App Marketing Conference.</p></div>
+    </div>
+  </div>
+</section>
+<div class="rdiv"><span>&#10022; &#10022; &#10022;</span></div>
+<section id="work">
+  <div class="sh"><span class="sn">02</span><h2 class="st">Campaign Quests</h2><div class="sl"></div></div>
+  <div class="cg">
+    <div class="cc ft reveal">
+      <div>
+        <div class="csr"><span class="ctag">Aviation &amp; Travel</span><span class="crb">Campaign Management</span><span class="crb">Media Strategy</span><span class="crb">Analytics</span></div>
+        <h3 class="ct">Saudia Airlines Holidays &mdash; 360&deg; Digital Campaign</h3>
+        <p class="crl">Sole digital campaign manager &middot; Google Ads 360 &middot; Full-funnel strategy &amp; senior stakeholder reporting</p>
+        <ul class="cdl">
+          <li>Designed end-to-end Google Ads 360 architecture across Search, Display, and YouTube</li>
+          <li>Built real-time attribution model and analytics dashboard for leadership-level performance clarity</li>
+          <li>Produced data-driven forecasting models guiding budget allocation and bid strategy</li>
+        </ul>
+        <div class="cms">
+          <div><div class="cmv">10&times;</div><div class="cml">ROI</div></div>
+          <div><div class="cmv">6&times;</div><div class="cml">ROAS</div></div>
+          <div><div class="cmv">360&deg;</div><div class="cml">Full Funnel</div></div>
+        </div>
+      </div>
+      <div class="cv">
+        <div class="cvc">
+          <svg width="200" height="110" viewBox="0 0 200 110" fill="none">
+            <polyline points="10,96 40,74 70,80 100,46 130,54 160,20 190,10" stroke="#FF6B1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="10,96 40,74 70,80 100,46 130,54 160,20 190,10 190,102 10,102" fill="rgba(255,107,26,0.07)"/>
+            <circle cx="40" cy="74" r="2.5" fill="#FF6B1A"/><circle cx="100" cy="46" r="2.5" fill="#FF6B1A"/><circle cx="160" cy="20" r="3" fill="#FF9A4A"/><circle cx="190" cy="10" r="3" fill="#FF9A4A"/>
+            <text x="186" y="7" fill="#FF9A4A" font-size="8" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700">10x</text>
+          </svg>
+        </div>
+        <div class="cvk">
+          <div class="km"><div class="kmv">Google Ads 360</div><div class="kml">Platform</div></div>
+          <div class="km"><div class="kmv">Search &middot; Display &middot; YouTube</div><div class="kml">Channels</div></div>
+        </div>
+      </div>
+      <span class="ca">&#8599;</span>
+    </div>
+    <div class="cc reveal rd1">
+      <div class="csr"><span class="ctag">Travel &amp; Lifestyle</span><span class="crb">Brand Launch</span><span class="crb">Digital PR</span></div>
+      <h3 class="ct">Hydur Travel &mdash; Brand Launch &amp; Viral PR</h3>
+      <p class="crl">Zero to viral reach across Bahrain's expat &amp; local audiences</p>
+      <ul class="cdl"><li>Developed brand communications framework, tone of voice, and audience persona strategy</li><li>Precision segmentation across Bahrain's multicultural demographics</li><li>Simultaneous launch across Instagram, YouTube, and Meta Ads</li></ul>
+      <div class="cms"><div><div class="cmv">Viral</div><div class="cml">Organic Reach</div></div><div><div class="cmv">60</div><div class="cml">Days to Launch</div></div><div><div class="cmv">3</div><div class="cml">Platforms</div></div></div>
+      <span class="ca">&#8599;</span>
+    </div>
+    <div class="cc reveal rd2">
+      <div class="csr"><span class="ctag">Home Fragrance &middot; GCC</span><span class="crb">Revenue Growth</span><span class="crb">Influencer</span></div>
+      <h3 class="ct">Hydur Lifestyle &mdash; Highest-Performing Campaign in Company History</h3>
+      <p class="crl">23&times; ROAS &middot; +92% YoY revenue &middot; Cross-channel integrated marketing</p>
+      <ul class="cdl"><li>Cross-channel campaign: Instagram, YouTube, Meta Ads, and email automation</li><li>Influencer strategy with per-creator KPI framework and ROI measurement</li><li>Full creative direction &mdash; content calendar, messaging, and visual brief</li></ul>
+      <div class="cms"><div><div class="cmv">23&times;</div><div class="cml">ROAS</div></div><div><div class="cmv">+92%</div><div class="cml">Revenue YoY</div></div><div><div class="cmv">5</div><div class="cml">Channels</div></div></div>
+      <span class="ca">&#8599;</span>
+    </div>
+    <div class="cc reveal">
+      <div class="csr"><span class="ctag">FMCG &middot; GCC</span><span class="crb">Brand Launch</span><span class="crb">Social PR</span><span class="crb">YouTube Ads</span></div>
+      <h3 class="ct">No10 FMCG &mdash; Viral GCC Market Brand Launch</h3>
+      <p class="crl">New FMCG brand &middot; Viral reach across Bahrain &amp; Saudi Arabia simultaneously</p>
+      <ul class="cdl"><li>Built brand communications strategy, messaging framework, and visual identity</li><li>Designed viral social media campaign across Instagram and YouTube</li><li>YouTube Ads targeting for mass-market awareness across two GCC markets</li></ul>
+      <div class="cms"><div><div class="cmv">Viral</div><div class="cml">GCC Reach</div></div><div><div class="cmv">2</div><div class="cml">Markets</div></div><div><div class="cmv">FMCG</div><div class="cml">Sector</div></div></div>
+      <span class="ca">&#8599;</span>
+    </div>
+    <div class="cc reveal rd1">
+      <div class="csr"><span class="ctag">Mobile Apps &middot; India</span><span class="crb">User Acquisition</span></div>
+      <h3 class="ct">Pataa &mdash; 5M+ Installs at $0.12 CPI</h3>
+      <p class="crl">India-wide navigation app growth &middot; $558K budget managed</p>
+      <ul class="cdl"><li>Multi-platform paid UA across Google, Meta, and Apple Search Ads</li><li>Full ASO audit, competitor analysis, and weekly ranking dashboards</li><li>Attribution via AppsFlyer, Branch, Firebase, and App Tweak</li></ul>
+      <div class="cms"><div><div class="cmv">5M+</div><div class="cml">Installs</div></div><div><div class="cmv">$0.12</div><div class="cml">CPI</div></div><div><div class="cmv">$558K</div><div class="cml">Budget</div></div></div>
+      <span class="ca">&#8599;</span>
+    </div>
+    <div class="cc reveal rd2">
+      <div class="csr"><span class="ctag">Healthcare &middot; SEO/SEM</span><span class="crb">Lead Generation</span></div>
+      <h3 class="ct">Speed Medical &mdash; 25K Leads, 9&times; ROI</h3>
+      <p class="crl">India &middot; Full-funnel SEM + SEO &middot; NoPaperForms CRM</p>
+      <ul class="cdl"><li>400% increase in website traffic via advanced SEO and paid search</li><li>25,000 leads in 3 months at $0.40 CPL via Facebook, Instagram, and Google Ads</li><li>CRM management via NoPaperForms; tools: SEMRush, MOZ</li></ul>
+      <div class="cms"><div><div class="cmv">25K</div><div class="cml">Leads</div></div><div><div class="cmv">$0.40</div><div class="cml">CPL</div></div><div><div class="cmv">9&times;</div><div class="cml">ROI</div></div></div>
+      <span class="ca">&#8599;</span>
+    </div>
+  </div>
+</section>
+<div class="rdiv"><span>&#10022; &#10022; &#10022;</span></div>
+<section id="workfolio">
+  <div class="sh"><span class="sn">03</span><h2 class="st">Campaign Archive</h2><div class="sl"></div></div>
+  <div class="wt">
+    <button class="wtb active" onclick="switchWF('apps',this)">&#9876; Mobile Apps</button>
+    <button class="wtb" onclick="switchWF('seo',this)">&#9670; SEO / SEM</button>
+    <button class="wtb" onclick="switchWF('email',this)">&#9658; Email Marketing</button>
+    <button class="wtb" onclick="switchWF('research',this)">&#9672; Market Research</button>
+  </div>
+  <div class="wp active" id="wf-apps"><div class="wg">
+    <div class="wc"><p class="wcl">Pataa &middot; Navigation &middot; India</p><h4 class="wct">Address Made Simple</h4><div class="ws"><div class="wsr"><span class="wsl">Installs</span><span class="wsv g">5M+</span></div><div class="wsr"><span class="wsl">CPI</span><span class="wsv g">$0.12</span></div><div class="wsr"><span class="wsl">Budget</span><span class="wsv">$558,500</span></div><div class="wsr"><span class="wsl">Platforms</span><span class="wsv">Google, Meta, Apple SA</span></div></div></div>
+    <div class="wc"><p class="wcl">Fyncr &middot; Finance &middot; US</p><h4 class="wct">Credit Card Management</h4><div class="ws"><div class="wsr"><span class="wsl">Installs</span><span class="wsv g">32,300</span></div><div class="wsr"><span class="wsl">CPI</span><span class="wsv g">$3.19</span></div><div class="wsr"><span class="wsl">Budget</span><span class="wsv">$102,000</span></div><div class="wsr"><span class="wsl">Awards</span><span class="wsv g">4 at App Tweak Conference</span></div></div></div>
+    <div class="wc"><p class="wcl">RDX Play &middot; Entertainment &middot; India</p><h4 class="wct">Video Streaming App</h4><div class="ws"><div class="wsr"><span class="wsl">Installs</span><span class="wsv g">600,000+</span></div><div class="wsr"><span class="wsl">CPI</span><span class="wsv g">$0.10</span></div><div class="wsr"><span class="wsl">Budget</span><span class="wsv">$54,300</span></div><div class="wsr"><span class="wsl">Platforms</span><span class="wsv">Google, Meta, Ad Networks</span></div></div></div>
+    <div class="wc"><p class="wcl">FitYoga &middot; Health &middot; India</p><h4 class="wct">Health &amp; Fitness App</h4><div class="ws"><div class="wsr"><span class="wsl">Installs</span><span class="wsv g">22,000</span></div><div class="wsr"><span class="wsl">CPI</span><span class="wsv g">$0.14</span></div><div class="wsr"><span class="wsl">Budget</span><span class="wsv">$3,000</span></div><div class="wsr"><span class="wsl">Platforms</span><span class="wsv">Google, Meta, Apple SA</span></div></div></div>
+    <div class="wc"><p class="wcl">GoodTogether &middot; Relationship &middot; US</p><h4 class="wct">Relationship Game App</h4><div class="ws"><div class="wsr"><span class="wsl">Installs</span><span class="wsv g">4,500</span></div><div class="wsr"><span class="wsl">CPI</span><span class="wsv g">$0.66</span></div><div class="wsr"><span class="wsl">Budget</span><span class="wsv">$3,500</span></div><div class="wsr"><span class="wsl">Platforms</span><span class="wsv">Google, Meta, Apple SA</span></div></div></div>
+    <div class="wc"><p class="wcl">Cultr Cafe &middot; Dating &middot; India</p><h4 class="wct">Pilot Campaign</h4><div class="ws"><div class="wsr"><span class="wsl">Installs</span><span class="wsv g">1,275</span></div><div class="wsr"><span class="wsl">CPI</span><span class="wsv g">$0.15</span></div><div class="wsr"><span class="wsl">Budget</span><span class="wsv">$190</span></div><div class="wsr"><span class="wsl">Platforms</span><span class="wsv">Google, Meta</span></div></div></div>
+  </div></div>
+  <div class="wp" id="wf-seo"><div class="wg">
+    <div class="wc"><p class="wcl">Speed Medical Centre &middot; India</p><h4 class="wct">SEO + SEM Lead Generation</h4><div class="ws"><div class="wsr"><span class="wsl">Leads in 3 months</span><span class="wsv g">25,000</span></div><div class="wsr"><span class="wsl">Cost per lead</span><span class="wsv g">$0.40</span></div><div class="wsr"><span class="wsl">Traffic growth</span><span class="wsv">+400%</span></div><div class="wsr"><span class="wsl">ROI</span><span class="wsv g">9&times;</span></div></div></div>
+    <div class="wc"><p class="wcl">Jerry Brook &middot; United States</p><h4 class="wct">Personal Branding Campaign</h4><div class="ws"><div class="wsr"><span class="wsl">Engagements</span><span class="wsv g">1,000</span></div><div class="wsr"><span class="wsl">Cost per engagement</span><span class="wsv g">$0.30</span></div><div class="wsr"><span class="wsl">Paid traffic growth</span><span class="wsv">+300%</span></div><div class="wsr"><span class="wsl">Platforms</span><span class="wsv">Facebook &amp; Instagram</span></div></div></div>
+    <div class="wc"><p class="wcl">Estilo Fashions &middot; Chennai</p><h4 class="wct">E-commerce Performance</h4><div class="ws"><div class="wsr"><span class="wsl">Paid traffic growth</span><span class="wsv g">+150%</span></div><div class="wsr"><span class="wsl">Retention rate lift</span><span class="wsv g">+15%</span></div><div class="wsr"><span class="wsl">Organic uplift</span><span class="wsv">+10% via SEO</span></div><div class="wsr"><span class="wsl">Channels</span><span class="wsv">PPC, Social, WhatsApp</span></div></div></div>
+  </div></div>
+  <div class="wp" id="wf-email"><div class="wg">
+    <div class="wc"><p class="wcl">CUMI USA &middot; United States</p><h4 class="wct">B2B Industrial Email</h4><div class="ws"><div class="wsr"><span class="wsl">Open rate</span><span class="wsv g">78%</span></div><div class="wsr"><span class="wsl">Unique CTR</span><span class="wsv g">48%</span></div><div class="wsr"><span class="wsl">Bounce rate</span><span class="wsv">3%</span></div><div class="wsr"><span class="wsl">Unsubscribe</span><span class="wsv">1%</span></div></div></div>
+    <div class="wc"><p class="wcl">Speed Medical Centre &middot; India</p><h4 class="wct">Healthcare Nurture Sequence</h4><div class="ws"><div class="wsr"><span class="wsl">Open rate</span><span class="wsv g">61%</span></div><div class="wsr"><span class="wsl">Unique CTR</span><span class="wsv g">29%</span></div><div class="wsr"><span class="wsl">Bounce rate</span><span class="wsv">5%</span></div><div class="wsr"><span class="wsl">Tool</span><span class="wsv">SendGrid + NoPaperForms</span></div></div></div>
+    <div class="wc"><p class="wcl">Minnal NFT &middot; Worldwide</p><h4 class="wct">NFT Marketplace Email</h4><div class="ws"><div class="wsr"><span class="wsl">Open rate</span><span class="wsv g">42%</span></div><div class="wsr"><span class="wsl">Unique CTR</span><span class="wsv g">13%</span></div><div class="wsr"><span class="wsl">Bounce rate</span><span class="wsv">2%</span></div><div class="wsr"><span class="wsl">Tool</span><span class="wsv">SendGrid + SendinBlue</span></div></div></div>
+  </div></div>
+  <div class="wp" id="wf-research"><div class="wg">
+    <div class="wc"><p class="wcl">Task Geniee &middot; India</p><h4 class="wct">Home Service Market Research</h4><div class="ws"><div class="wsr"><span class="wsl">Segments</span><span class="wsv">User &amp; Service Provider</span></div><div class="wsr"><span class="wsl">Deliverables</span><span class="wsv">Value Prop, Business Model, SWOT</span></div><div class="wsr"><span class="wsl">Analysis</span><span class="wsv">Competitor, Industry, Trends</span></div></div></div>
+    <div class="wc"><p class="wcl">LostIt Tag &middot; United States</p><h4 class="wct">Lost &amp; Found QR Technology</h4><div class="ws"><div class="wsr"><span class="wsl">Segments</span><span class="wsv">User &amp; Finder</span></div><div class="wsr"><span class="wsl">Deliverables</span><span class="wsv">Monetisation, Customer Analysis</span></div><div class="wsr"><span class="wsl">Focus</span><span class="wsv">Target Market, Industry Analysis</span></div></div></div>
+    <div class="wc"><p class="wcl">Vriksham &middot; India</p><h4 class="wct">Pre/Post Pregnancy EdTech</h4><div class="ws"><div class="wsr"><span class="wsl">Segments</span><span class="wsv">Learners &amp; Educators</span></div><div class="wsr"><span class="wsl">Coverage</span><span class="wsv">Pre, During &amp; Post Pregnancy</span></div><div class="wsr"><span class="wsl">Deliverables</span><span class="wsv">SWOT, Trends, Monetisation</span></div></div></div>
+  </div></div>
+</section>
+<div class="rdiv"><span>&#10022; &#10022; &#10022;</span></div>
+<section id="experience">
+  <div class="sh"><span class="sn">04</span><h2 class="st">Battle History</h2><div class="sl"></div></div>
+  <div class="tl">
+    <div class="ti reveal"><div class="td"></div>
+      <p class="tp">Aug 2023 &mdash; Present</p><h3 class="tr">Digital Marketing Specialist</h3><p class="tc">TCIG W.L.L &middot; Manama, Bahrain</p>
+      <ul class="tb"><li>Managed $200K+ monthly ad budget &mdash; 3&times; revenue growth and 10&times; ROI across Google, Meta, TikTok, and Snapchat</li><li>Saudia Airlines Holidays 360&deg; campaign: Google Ads 360, real-time attribution, senior stakeholder reporting</li><li>Hydur Lifestyle campaign: 23&times; ROAS and +92% YoY revenue via cross-channel integrated marketing</li><li>No10 FMCG viral GCC launch: simultaneous brand entry into Bahrain and Saudi Arabia</li><li>Increased sales 40% via Meta Ads &mdash; new acquisitions through WhatsApp sales channel</li><li>Built GTM &amp; Looker Studio dashboards; AI-driven SEO using Gemini and ChatGPT</li></ul>
+    </div>
+    <div class="ti reveal"><div class="td"></div>
+      <p class="tp">Oct 2021 &mdash; Aug 2023</p><h3 class="tr">Senior Executive &mdash; Mobile Apps &amp; Digital Marketer</h3><p class="tc">Dot Com Infoway &middot; Madurai, Tamil Nadu, India</p>
+      <ul class="tb"><li>200% user engagement increase in 6 months &mdash; 4 awards at App Tweak's Mobile App Marketing Conference</li><li>Scaled Pataa to 5M+ installs at $0.12 CPI; Fyncr (US) to 32,300 installs across 10 platforms</li><li>Full mobile stack: ASO, push notifications, competitor analysis, monetisation, weekly dashboards</li><li>Toolstack: App Tweak, AppsFlyer, Branch, MoEngage, Firebase, App Annie, Unity Ads, Tapjoy</li></ul>
+    </div>
+    <div class="ti reveal"><div class="td"></div>
+      <p class="tp">Jan 2021 &mdash; Oct 2021</p><h3 class="tr">Digital Marketing Executive</h3><p class="tc">Amvion Labs Pvt Ltd &middot; Chennai, Tamil Nadu, India</p>
+      <ul class="tb"><li>Generated 110% more leads in 5 months; grew revenue 9&times; YoY through PPC, SEO, email, and social campaigns</li><li>Full campaign lifecycle: planning, execution, A/B testing, conversion optimisation, and executive reporting</li></ul>
+    </div>
+    <div class="ti reveal"><div class="td"></div>
+      <p class="tp">Aug 2019 &mdash; Dec 2020</p><h3 class="tr">Customer Relations Executive</h3><p class="tc">HDFC Sales Private Limited &middot; Madurai, India</p>
+      <ul class="tb"><li>B2C sales and grassroots marketing; cross-functional client liaison across legal, site, and insurance teams</li><li>Won Best Employee of the Month award twice consecutively</li></ul>
+    </div>
+  </div>
+</section>
+<div class="rdiv"><span>&#10022; &#10022; &#10022;</span></div>
+<section id="skills">
+  <div class="sh"><span class="sn">05</span><h2 class="st">Character Skills</h2><div class="sl"></div></div>
+  <div class="skl">
+    <div class="skn">
+      <button class="skt active" onclick="switchSkill('campaign',this)">Campaign &amp; Ads</button>
+      <button class="skt" onclick="switchSkill('brand',this)">Brand &amp; PR</button>
+      <button class="skt" onclick="switchSkill('apps',this)">Mobile App Growth</button>
+      <button class="skt" onclick="switchSkill('analytics',this)">Analytics &amp; Tools</button>
+      <button class="skt" onclick="switchSkill('content',this)">Content &amp; Social</button>
+    </div>
+    <div>
+      <div class="skp active" id="panel-campaign">
+        <h3>Campaign &amp; Ads</h3><p>360&deg; multi-channel campaign management. $200K+ monthly budgets. 23&times; peak ROAS achieved.</p>
+        <div class="si"><span class="spi">Google Ads 360</span><span class="spi">Meta Ads Manager</span><span class="spi">YouTube Ads</span><span class="spi">TikTok Ads</span><span class="spi">Snapchat Ads</span><span class="spi">Apple Search Ads</span><span class="spi">ActiveCampaign</span><span class="spi">ManyChat</span><span class="spi">A/B Testing</span><span class="spi">Audience Segmentation</span><span class="spi">WhatsApp Marketing</span><span class="spi">Remarketing</span></div>
+        <div class="xbs">
+          <div class="xbr"><div class="xbm"><span class="xbn">360&deg; Multi-Channel Campaign Mgmt</span><span class="xbp">96%</span></div><div class="xbt"><div class="xbf" data-width="96"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Google Ads 360 &mdash; Search, Display, YouTube</span><span class="xbp">95%</span></div><div class="xbt"><div class="xbf" data-width="95"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Meta Ads Manager &amp; Paid Social</span><span class="xbp">93%</span></div><div class="xbt"><div class="xbf" data-width="93"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">CRM Automation (ActiveCampaign, ManyChat)</span><span class="xbp">88%</span></div><div class="xbt"><div class="xbf" data-width="88"></div></div></div>
+        </div>
+      </div>
+      <div class="skp" id="panel-brand">
+        <h3>Brand Communications &amp; PR</h3><p>Brand frameworks, tone of voice, audience personas, media relations, and viral PR across GCC multicultural markets.</p>
+        <div class="si"><span class="spi">Brand Strategy</span><span class="spi">Tone of Voice</span><span class="spi">Audience Persona</span><span class="spi">Digital PR</span><span class="spi">Media Relations</span><span class="spi">Influencer Marketing</span><span class="spi">Creator KPI Frameworks</span><span class="spi">Creative Direction</span><span class="spi">Viral Campaign Design</span></div>
+        <div class="xbs">
+          <div class="xbr"><div class="xbm"><span class="xbn">Brand Communications &amp; Messaging</span><span class="xbp">90%</span></div><div class="xbt"><div class="xbf" data-width="90"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Influencer &amp; Creator Management</span><span class="xbp">91%</span></div><div class="xbt"><div class="xbf" data-width="91"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Media Relations &amp; PR Coordination</span><span class="xbp">82%</span></div><div class="xbt"><div class="xbf" data-width="82"></div></div></div>
+        </div>
+      </div>
+      <div class="skp" id="panel-apps">
+        <h3>Mobile App Growth</h3><p>Full-stack mobile marketing from ASO to paid UA across 10+ platforms. Delivered 5M+ installs.</p>
+        <div class="si"><span class="spi">ASO</span><span class="spi">App Tweak</span><span class="spi">AppsFlyer</span><span class="spi">Branch</span><span class="spi">MoEngage</span><span class="spi">Firebase</span><span class="spi">App Annie</span><span class="spi">App Radar</span><span class="spi">Unity Ads</span><span class="spi">Tapjoy</span><span class="spi">Airnow Data</span><span class="spi">Referral Marketing</span></div>
+        <div class="xbs">
+          <div class="xbr"><div class="xbm"><span class="xbn">App Store Optimisation (ASO)</span><span class="xbp">92%</span></div><div class="xbt"><div class="xbf" data-width="92"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Mobile User Acquisition</span><span class="xbp">94%</span></div><div class="xbt"><div class="xbf" data-width="94"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Retention &amp; Engagement Strategy</span><span class="xbp">86%</span></div><div class="xbt"><div class="xbf" data-width="86"></div></div></div>
+        </div>
+      </div>
+      <div class="skp" id="panel-analytics">
+        <h3>Analytics &amp; Tools</h3><p>Real-time attribution, GA4 dashboards, GTM, AppsFlyer, and advanced Excel for budget planning and stakeholder reporting.</p>
+        <div class="si"><span class="spi">Google Analytics 4</span><span class="spi">Google Tag Manager</span><span class="spi">Looker Studio</span><span class="spi">AppsFlyer</span><span class="spi">Firebase</span><span class="spi">Advanced Excel</span><span class="spi">SEMRush</span><span class="spi">MOZ</span><span class="spi">Shopify</span><span class="spi">Google AI Essentials &#10003;</span><span class="spi">Gemini &amp; ChatGPT</span></div>
+        <div class="xbs">
+          <div class="xbr"><div class="xbm"><span class="xbn">Performance Analytics &amp; ROAS Reporting</span><span class="xbp">94%</span></div><div class="xbt"><div class="xbf" data-width="94"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Google Tag Manager / GA4</span><span class="xbp">90%</span></div><div class="xbt"><div class="xbf" data-width="90"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Shopify &amp; E-Commerce Marketing</span><span class="xbp">80%</span></div><div class="xbt"><div class="xbf" data-width="80"></div></div></div>
+        </div>
+      </div>
+      <div class="skp" id="panel-content">
+        <h3>Content, Social &amp; Video</h3><p>Instagram strategy for GCC cultural resonance. Reels, YouTube direction, phased content calendars, and influencer management.</p>
+        <div class="si"><span class="spi">Social Media Strategy</span><span class="spi">Content Planning</span><span class="spi">Instagram &amp; Reels</span><span class="spi">YouTube Direction</span><span class="spi">CapCut</span><span class="spi">Canva</span><span class="spi">Email Marketing</span><span class="spi">SendGrid</span><span class="spi">Amazon SES</span><span class="spi">Community Building</span></div>
+        <div class="xbs">
+          <div class="xbr"><div class="xbm"><span class="xbn">Social Media Strategy &amp; Content Planning</span><span class="xbp">93%</span></div><div class="xbt"><div class="xbf" data-width="93"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Video Direction (CapCut, Reels, YouTube)</span><span class="xbp">88%</span></div><div class="xbt"><div class="xbf" data-width="88"></div></div></div>
+          <div class="xbr"><div class="xbm"><span class="xbn">Email Marketing &amp; Audience Segmentation</span><span class="xbp">87%</span></div><div class="xbt"><div class="xbf" data-width="87"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="rdiv"><span>&#10022; &#10022; &#10022;</span></div>
+<section id="certs">
+  <div class="sh"><span class="sn">06</span><h2 class="st">Achievements Unlocked</h2><div class="sl"></div></div>
+  <div class="certg">
+    <div class="certc reveal"><p class="ci">&#9670; Coursera / Google &middot; Verified</p><h4 class="cn">Google AI Essentials Specialisation</h4><p class="cy">May 2025 &middot; ID: 4X002W7HJLCF</p></div>
+    <div class="certc reveal rd1"><p class="ci">&#9670; Google</p><h4 class="cn">Google Ads 360 Certification</h4><p class="cy">Search &middot; Display &middot; YouTube</p></div>
+    <div class="certc reveal rd2"><p class="ci">&#9670; Meta Blueprint</p><h4 class="cn">Paid Social Advertising</h4><p class="cy">Meta Ads Manager &middot; Advanced</p></div>
+    <div class="certc reveal"><p class="ci">&#9670; LinkedIn Learning</p><h4 class="cn">Digital Advertising Specialist</h4><p class="cy">Feb &mdash; Mar 2022</p></div>
+    <div class="certc reveal rd1"><p class="ci">&#9670; LinkedIn Learning</p><h4 class="cn">App Store Optimisation &mdash; iOS &amp; Android</h4><p class="cy">Feb &mdash; Mar 2022</p></div>
+    <div class="certc reveal rd2"><p class="ci">&#9670; Eazl</p><h4 class="cn">Growth Hacking with Digital Marketing</h4><p class="cy">Aug &mdash; Oct 2022 &middot; + 15 additional certifications</p></div>
+    <div class="certc reveal" style="grid-column:1/-1;background:var(--surface-2);"><p class="ci">&#9670; Vaigai College of Engineering &middot; Madurai &middot; 2013&ndash;2017</p><h4 class="cn">Bachelor of Engineering &mdash; Electronics &amp; Communications</h4><p class="cy">Kalvi Higher Education &mdash; Digital Marketing &middot; Aug 2020 &mdash; Jan 2021</p></div>
+  </div>
+</section>
+<section id="contact">
+  <p class="clabel">&#9876; Open to Opportunities &middot; GCC &amp; Europe</p>
+  <h2 class="ch reveal">Let's Build<em>Together</em></h2>
+  <p class="ctag2 reveal rd1">Available for full-time roles, advisory, and project-based work in Aviation, FMCG, Lifestyle, and Fintech across GCC and Europe. Open to relocation.</p>
+  <div class="cls reveal rd2">
+    <a href="mailto:manibharath_a@yahoo.com" class="btn-primary">&#9876; manibharath_a@yahoo.com</a>
+    <a href="https://linkedin.com/in/manibharath-alagesan" class="btn-ghost" target="_blank">&#9670; LinkedIn &#8599;</a>
+    <a href="https://sites.google.com/view/manibharath-alagesan" class="btn-ghost" target="_blank">&#9670; Work-Folio &#8599;</a>
+  </div>
+  <div class="cds reveal rd3">
+    <span class="cdi">&#128205; Manama, Bahrain</span>
+    <span class="cdi"><a href="tel:+97333729796">+973 3372 9796</a></span>
+    <span class="cdi">English &amp; Tamil</span>
+    <span class="cdi">Indian National &middot; Open to Relocation</span>
+  </div>
+</section>
+<footer>
+  <span class="fn">&#9876; Mani Bharath Alagesan</span>
+  <p>Digital Communications &amp; Growth Marketing &middot; GCC &amp; Europe</p>
+  <p>&copy; 2025</p>
+</footer>
+<script>
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function mkP(){return{x:Math.random()*W,y:Math.random()*H+(Math.random()>0.5?0:H*.5),vx:(Math.random()-.5)*.25,vy:-(Math.random()*.35+.08),r:Math.random()*1.4+.3,life:0,maxLife:Math.random()*220+80,h:Math.random()>0.6?40:18};}
+  for(let i=0;i<140;i++){const p=mkP();p.life=Math.random()*p.maxLife;pts.push(p);}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.life++;p.x+=p.vx;p.y+=p.vy;
+      if(p.life>p.maxLife||p.y<-10){Object.assign(p,mkP());p.y=H+5;p.life=0;}
+      const a=(1-p.life/p.maxLife)*.65;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='hsla('+p.h+',90%,65%,'+a+')';ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+(function(){
+  const lines=['Campaigns built on results — 5+ years across GCC & beyond','23× ROAS  ·  10× ROI  ·  5M+ App Installs  ·  4 Brands Launched','Digital Communications & Growth Marketing Specialist'];
+  let li=0,ci=0,del=false;
+  const el=document.getElementById('typewriter');
+  function tick(){
+    const line=lines[li];
+    if(!del){el.textContent=line.slice(0,++ci);if(ci===line.length){del=true;setTimeout(tick,2400);return;}}
+    else{el.textContent=line.slice(0,--ci);if(ci===0){del=false;li=(li+1)%lines.length;setTimeout(tick,500);return;}}
+    setTimeout(tick,del?38:72);
+  }
+  setTimeout(tick,1900);
+})();
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',scrollY>40));
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.xbf').forEach(b=>b.style.width=b.dataset.width+'%');
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function switchSkill(id,el){
+  document.querySelectorAll('.skt').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.skp').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  const panel=document.getElementById('panel-'+id);
+  panel.classList.add('active');
+  setTimeout(()=>{panel.querySelectorAll('.xbf').forEach(b=>{b.style.width='0%';setTimeout(()=>b.style.width=b.dataset.width+'%',50);});},10);
+}
+function switchWF(id,el){
+  document.querySelectorAll('.wtb').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.wp').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('wf-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>
